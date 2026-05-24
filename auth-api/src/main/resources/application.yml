@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: auth-api
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/winwin}
+    username: ${POSTGRES_USER:winwin}
+    password: ${POSTGRES_PASSWORD:winwin}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  liquibase:
+    change-log: classpath:db/changelog/master.xml
+    enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:bA7nnBF6dZhCFjqa7RKAnBPP5abVYww8}
+    expiration: 3600000
+  internal-token: ${INTERNAL_TOKEN:my-secret-internal-token}
+  data-api:
+    base-url: ${DATA_API_URL:http://localhost:8081}
